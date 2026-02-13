@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Магазин мерча | Curious Young Academy</title>
+    <meta name="description" content="Официальный магазин мерча Curious Young Academy - худи, футболки, кепки, наклейки">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="logo.jpg">
+</head>
+<body class="shop-page">
+    <!-- Космический фон -->
+    <div class="shop-stars"></div>
+    <div class="shop-nebula"></div>
+    <div class="shop-grid"></div>
+    <div class="shop-vignette"></div>
+    
+    <!-- СТРЕЛКА НАЗАД - ТОЛЬКО ДЛЯ МОБИЛОК, СВЕРХУ СЛЕВА -->
+    <a href="index.html" class="mobile-top-back">
+        <i class="fas fa-arrow-left"></i>
+        <span>На главную</span>
+    </a>
+    
+    <!-- Хедер магазина -->
+    <header class="shop-header">
+        <div class="container">
+            <nav class="shop-nav">
+                <a href="index.html" class="shop-logo">
+                    <div class="shop-logo-circle">CY</div>
+                    <div>CURIOUS <span class="orange-text">YOUNG</span></div>
+                </a>
+                
+                <div class="shop-burger" id="shopBurger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <div class="shop-links" id="shopLinks">
+                    <a href="index.html" class="shop-link">Главная</a>
+                    <a href="index.html#about-team" class="shop-link">О команде</a>
+                    <a href="index.html#career-path" class="shop-link">Карьера</a>
+                    <a href="index.html#roster" class="shop-link">Состав</a>
+                    <a href="shop.html" class="shop-link active">Магазин</a>
+                    <a href="index.html#contacts" class="shop-link">Контакты</a>
+                </div>
+                
+                <!-- КНОПКА ТЕМЫ ДЛЯ ДЕСКТОПА - В ХЕДЕРЕ -->
+                <button class="desktop-theme-btn" id="desktopThemeToggle">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun" style="display: none;"></i>
+                </button>
+                
+                <!-- ИКОНКА КОРЗИНЫ -->
+                <div class="shop-cart-icon" id="shopCartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="shop-cart-count" id="shopCartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="shop-main">
+        <div class="container">
+            <!-- Заголовок -->
+            <div class="shop-hero">
+                <h1 class="shop-title">ОФИЦИАЛЬНЫЙ <span class="orange-text">МЕРЧ</span></h1>
+                <p class="shop-subtitle">Носи цвета академии. Качество, стиль, победа.</p>
+                <div class="shop-badge">КОЛЛЕКЦИЯ 2026</div>
+            </div>
+
+            <!-- Фильтры и сортировка -->
+            <div class="shop-filters">
+                <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Все товары</button>
+            <button class="filter-btn" data-filter="clothes">Одежда</button>
+            <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+            <button class="filter-btn" data-filter="digital">Цифровое</button>
+        </div>
+
+                
+                
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="products-container" id="productsContainer">
+                <div class="loader-container" id="loader">
+                    <div class="loader"></div>
+                    <p>Загружаем товары...</p>
+                </div>
+            </div>
+
+            <!-- Сообщение если товаров нет -->
+            <div class="no-products" id="noProducts" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>Товары не найдены</h3>
+                <p>Попробуйте выбрать другую категорию</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно корзины -->
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Корзина</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            
+            <div class="cart-items-container" id="cartItems">
+                <div class="cart-empty" id="cartEmpty">
+                    <i class="fas fa-box-open"></i>
+                    <h4>Корзина пуста</h4>
+                    <p>Добавьте товары из магазина</p>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="cart-total-row">
+                    <span class="cart-total-label">
+                        <i class="fas fa-box"></i>
+                        Товаров:
+                    </span>
+                    <span class="cart-total-value" id="cartItemsCount">0</span>
+                </div>
+                <div class="cart-total-row">
+                    <span class="cart-total-label">
+                        <i class="fas fa-truck"></i>
+                        Доставка:
+                    </span>
+                    <span class="cart-total-value">Бесплатно</span>
+                </div>
+                <div class="cart-total-row">
+                    <span class="cart-total-label">
+                        <i class="fas fa-calculator"></i>
+                        Итого:
+                    </span>
+                    <span class="cart-total-value total-price" id="cartTotalPrice">0 ₽</span>
+                </div>
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-actions">
+                    <button class="btn-clear-cart" id="clearCartBtn">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                    <button class="btn-checkout" id="checkoutBtn">
+                        <i class="fas fa-check"></i> Оформить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="shop-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-circle">CY</div>
+                    <div>CURIOUS <span class="orange-text">YOUNG</span></div>
+                </div>
+                <p>&copy; 2026 Curious Young Academy. Все права защищены.</p>
+                <p class="footer-note">Магазин работает в тестовом режиме. Заказы обрабатываются вручную в Telegram.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка корзины для мобильных -->
+    <div class="mobile-cart-fab" id="mobileCartFab">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="mobileCartCount">0</span>
+    </div>
+
+    <!-- КНОПКА ТЕМЫ ДЛЯ МОБИЛОК - ВНИЗУ СПРАВА -->
+    <button class="mobile-theme-btn" id="mobileThemeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun" style="display: none;"></i>
+    </button>
+
+    <script src="shop.js"></script>
+</body>
+</html>
